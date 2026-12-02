@@ -1,0 +1,17 @@
+[Unit]
+Description=API del tablon de avisos
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=tablon
+Group=tablon
+WorkingDirectory=/opt/tablon/api
+EnvironmentFile=/opt/tablon/api/.env
+ExecStart=/usr/bin/node /opt/tablon/api/server.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
